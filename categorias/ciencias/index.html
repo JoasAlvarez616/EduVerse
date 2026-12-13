@@ -61,7 +61,7 @@
             </div>
 
             <!-- Geología -->
-            <a href="../../modulos/ciencias/geologia/index.html" class="station volcano">
+            <a href="../../modulos/ciencias/geologia/index.html" class="station volcano" data-line="line-vertical-bottom line-horizontal-bottom-left">
                 <span class="emoji">🌋</span>
                 <span class="title">Geología</span>
                 <span class="badge active">Activa</span>
@@ -87,9 +87,17 @@
         document.addEventListener('DOMContentLoaded', function() {
 
             const stations = document.querySelectorAll('.station');
+            const core = document.querySelector('.core');
+            const allLinesSelector = '.line, .line-vertical-bottom, .line-horizontal-bottom-left, .line-horizontal-bottom-right';
+
+            function applyGlow(line) {
+                line.style.background = 'rgba(34, 211, 238, 0.8)';
+                line.style.boxShadow = '0 0 20px rgba(34, 211, 238, 0.45)';
+                line.style.opacity = '1';
+            }
 
             function resetLines() {
-                document.querySelectorAll('.line').forEach(line => {
+                document.querySelectorAll(allLinesSelector).forEach(line => {
                     line.style.background = '';
                     line.style.boxShadow = '';
                     line.style.opacity = '';
@@ -97,13 +105,11 @@
             }
 
             function highlightLines(lineClasses) {
-                const classes = lineClasses.split(' ');
+                const classes = lineClasses.trim().split(/\s+/);
                 classes.forEach(cls => {
                     const targetLine = document.querySelector('.' + cls);
                     if (targetLine) {
-                        targetLine.style.background = 'rgba(34, 211, 238, 0.8)';
-                        targetLine.style.boxShadow = '0 0 20px rgba(34, 211, 238, 0.4)';
-                        targetLine.style.opacity = '1';
+                        applyGlow(targetLine);
                     }
                 });
             }
@@ -121,6 +127,16 @@
                     resetLines();
                 });
             });
+
+            if (core) {
+                core.addEventListener('mouseenter', function() {
+                    document.querySelectorAll(allLinesSelector).forEach(applyGlow);
+                });
+
+                core.addEventListener('mouseleave', function() {
+                    resetLines();
+                });
+            }
 
         });
     </script>
