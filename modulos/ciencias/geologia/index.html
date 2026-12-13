@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌋 Geología · La Tierra por Dentro · EduVerse</title>
+    <link rel="stylesheet" href="../../../src/ui/modal.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="../../../categorias/ciencias/index.html" class="btn-volver">← Centro de Investigación</a>
+
+    <!-- Portal de lanzamiento -->
+    <div id="portal-lanzamiento">
+        <div id="menu-lanzamiento">
+            <div class="header-geologia">
+                <span class="emblema">🌋</span>
+                <h1>La Tierra por <span>Dentro</span></h1>
+                <p>Viaja al corazón ardiente de nuestro planeta en 3D</p>
+            </div>
+            <button id="btn-lanzamiento" class="btn-lanzamiento">
+                <div class="btn-contenido">
+                    <span class="btn-icono">🧭</span>
+                    <span class="btn-texto">Explorar capas</span>
+                    <span class="btn-subtexto">Corteza, manto y núcleo terrestre</span>
+                </div>
+                <div class="btn-onda"></div>
+                <div class="btn-onda" style="animation-delay: 0.5s;"></div>
+                <div class="btn-onda" style="animation-delay: 1s;"></div>
+            </button>
+            <p class="footer">🌌 EduVerse · Ciencias de la Tierra</p>
+        </div>
+    </div>
+
+    <!-- Experiencia 3D -->
+    <div id="experiencia-3d">
+        <div id="canvas-container"></div>
+
+        <!-- Ficha guía superior derecha -->
+        <aside class="ficha-geologia">
+            <div class="ficha-superior">
+                <span class="badge-tema">Estructura Interna</span>
+                <span class="subtitulo-tema">4 Capas</span>
+            </div>
+            <h2 id="geologia-titulo">¿Qué hay bajo tus pies?</h2>
+            <p id="geologia-resumen">Si pudiéramos cortar la Tierra por la mitad, veríamos cuatro capas muy distintas desde la fina corteza hasta su corazón sólido.</p>
+            <div id="etiquetas-capas" class="etiquetas-capas"></div>
+            <div id="datos-cientificos-capa" class="datos-cientificos oculto">
+                <div class="dato-item">
+                    <span class="dato-label">📏 Profundidad</span>
+                    <strong id="dato-profundidad">—</strong>
+                </div>
+                <div class="dato-item">
+                    <span class="dato-label">🌡️ Temperatura</span>
+                    <strong id="dato-temperatura">—</strong>
+                </div>
+                <div class="dato-item">
+                    <span class="dato-label">🧱 Estado</span>
+                    <strong id="dato-estado">—</strong>
+                </div>
+                <div class="dato-item">
+                    <span class="dato-label">🧪 Composición</span>
+                    <strong id="dato-composicion">—</strong>
+                </div>
+            </div>
+            <span class="pista-clic">💡 Toca una capa en 3D o su etiqueta para ver sus datos reales</span>
+        </aside>
+
+        <!-- Barra de controles inferior -->
+        <div class="barra-controles">
+            <button id="btn-separar-capas" class="btn-control" type="button">
+                <span id="icono-separar">🧩</span>
+                <span id="texto-separar">Separar capas</span>
+            </button>
+            <button id="btn-rotar" class="btn-control activo" type="button">
+                <span>🔄</span>
+                <span id="texto-rotar">Giro suave</span>
+            </button>
+        </div>
+
+        <!-- Modal informativo -->
+        <div id="modal-info" class="oculto">
+            <div class="modal-contenido">
+                <button id="modal-cerrar" class="modal-cerrar">&times;</button>
+                <div id="modal-imagen-contenedor">
+                    <img id="modal-imagen" src="" alt="" style="display: none;">
+                </div>
+                <h2 id="modal-titulo">Título</h2>
+                <p id="modal-descripcion">Descripción</p>
+                <p id="modal-dato-curioso">✨ Dato curioso</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
