@@ -32,6 +32,18 @@ export class ModuleBase {
     destroy() {
         console.log(`🔄 ${this.nombre} destruido`);
         this.isActive = false;
+        this.luces.forEach(luz => this.scene?.remove(luz));
+        this.entorno.forEach(obj => {
+            this.scene?.remove(obj);
+            obj.traverse?.(child => {
+                child.geometry?.dispose();
+                if (Array.isArray(child.material)) {
+                    child.material.forEach(m => m.dispose());
+                } else {
+                    child.material?.dispose();
+                }
+            });
+        });
         this.luces = [];
         this.entorno = [];
     }

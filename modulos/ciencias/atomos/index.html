@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚛️ Historia del Átomo · EduVerse</title>
+    <link rel="stylesheet" href="../../../src/ui/modal.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="../../../categorias/ciencias/index.html" class="btn-volver">← Centro de Investigación</a>
+
+    <!-- Portal de lanzamiento -->
+    <div id="portal-lanzamiento">
+        <div id="menu-lanzamiento">
+            <div class="header-cuantico">
+                <span class="emblema">⚛️</span>
+                <h1>Historia del <span>Átomo</span></h1>
+                <p>De la esfera indivisible a la mecánica cuántica</p>
+            </div>
+            <button id="btn-lanzamiento" class="btn-lanzamiento">
+                <div class="btn-contenido">
+                    <span class="btn-icono">🔬</span>
+                    <span class="btn-texto">Entrar al laboratorio</span>
+                    <span class="btn-subtexto">Explora los 5 modelos atómicos en 3D</span>
+                </div>
+                <div class="btn-onda"></div>
+                <div class="btn-onda" style="animation-delay: 0.5s;"></div>
+                <div class="btn-onda" style="animation-delay: 1s;"></div>
+            </button>
+            <p class="footer">🌌 EduVerse · Física y Química Interactiva</p>
+        </div>
+    </div>
+
+    <!-- Experiencia 3D -->
+    <div id="experiencia-3d">
+        <div id="canvas-container"></div>
+
+        <!-- Ficha histórica flotante -->
+        <aside id="ficha-modelo" class="ficha-modelo">
+            <div class="ficha-superior">
+                <span id="modelo-anio" class="badge-anio">1803</span>
+                <span id="modelo-cientifico" class="cientifico">John Dalton</span>
+            </div>
+            <h2 id="modelo-titulo">La Canica Indivisible</h2>
+            <p id="modelo-resumen">Todo lo que existe está hecho de bolitas diminutas y macizas llamadas átomos.</p>
+            <div id="etiquetas-particulas" class="etiquetas-particulas"></div>
+            <span class="pista-clic">💡 Toca una etiqueta o las bolitas del centro para saber más</span>
+        </aside>
+
+        <!-- Línea de tiempo inferior -->
+        <nav id="timeline-atomos" class="timeline-atomos" aria-label="Evolución de los modelos atómicos">
+            <div class="timeline-botones" id="lista-modelos"></div>
+        </nav>
+
+        <!-- Modal informativo -->
+        <div id="modal-info" class="oculto">
+            <div class="modal-contenido">
+                <button id="modal-cerrar" class="modal-cerrar">&times;</button>
+                <div id="modal-imagen-contenedor">
+                    <img id="modal-imagen" src="" alt="" style="display: none;">
+                </div>
+                <h2 id="modal-titulo">Título</h2>
+                <p id="modal-descripcion">Descripción</p>
+                <p id="modal-dato-curioso">✨ Dato curioso</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

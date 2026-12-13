@@ -1,7 +1,7 @@
 // modulos/ciencias/celulas/src/main.js
 
 import { Engine } from '../../../../src/core/Engine.js';
-import { Celulas } from './Celulas.js';
+import { Celulas } from './celulas.js';
 import { ModalManager } from '../../../../src/ui/ModalManager.js';
 
 console.log('🧬 Iniciando módulo de Biología Celular');

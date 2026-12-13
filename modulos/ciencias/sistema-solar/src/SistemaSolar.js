@@ -12,8 +12,8 @@ import { DATOS_PLANETAS } from './datos.js';
 
 function crearTexturaAnillosCompacta() {
     const canvas = document.createElement('canvas');
-    canvas.width = 2048;
-    canvas.height = 2048;
+    canvas.width = 512;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -167,25 +167,34 @@ export class SistemaSolar extends ModuleBase {
     _crearSol() {
         const geometria = new THREE.SphereGeometry(3, 48, 48);
         let material;
-
         try {
-            const textura = this.textureLoader.load('/assets/texturas/sol.jpg');
+            const textura = this.textureLoader.load('../../../assets/texturas/sol.jpg');
             material = new THREE.MeshBasicMaterial({ map: textura });
         } catch (e) {
             material = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
         }
-
         this.sol = new THREE.Mesh(geometria, material);
         this.sol.castShadow = false;
         this.sol.receiveShadow = false;
         this.sol.renderOrder = 1;
         this.sol.userData = {
+            tamano: 3,
             nombre: 'Sol',
             descripcion: 'El Sol es una estrella que da luz y calor al sistema solar.',
             datoCurioso: 'El Sol contiene el 99.86% de toda la masa del sistema solar.'
         };
+        const spriteResplandor = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+                map: crearResplandorSol(),
+                color: 0xffdd99,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            })
+        );
+        spriteResplandor.scale.set(14, 14, 1);
+        this.sol.add(spriteResplandor);
         this.agregarEntorno(this.sol);
-
         const luzSol = new THREE.PointLight(0xffeedd, 2.0, 300);
         luzSol.position.set(0, 0, 0);
         this.agregarLuz(luzSol);
@@ -250,17 +259,33 @@ export class SistemaSolar extends ModuleBase {
         mesh.castShadow = true;
         mesh.receiveShadow = true;
 
+        
+        const inclinacionesAxiales = {
+            mercurio: 0.03,
+            venus: 177.4,
+            tierra: 23.4,
+            marte: 25.2,
+            jupiter: 3.1,
+            saturno: 26.7,
+            urano: 97.8,
+            neptuno: 28.3
+        };
+        if (inclinacionesAxiales[data.id] !== undefined) {
+            mesh.rotation.z = THREE.MathUtils.degToRad(inclinacionesAxiales[data.id]);
+        }
+
         const angulo = Math.random() * Math.PI * 2;
         mesh.position.x = Math.cos(angulo) * data.distancia;
         mesh.position.z = Math.sin(angulo) * data.distancia;
-
         mesh.userData = {
             id: data.id,
+            tamano: data.tamano,
             nombre: data.nombre,
             descripcion: data.descripcion,
             datoCurioso: data.datoCurioso,
             distancia: data.distancia,
             velocidad: data.velocidad,
+            rotacionPropia: data.id === 'venus' ? -0.004 : 0.01,
             angulo: angulo,
             anillos: []
         };
@@ -319,7 +344,7 @@ export class SistemaSolar extends ModuleBase {
         data.angulo += data.velocidad * this.timeScale;
         planeta.position.x = Math.cos(data.angulo) * data.distancia;
         planeta.position.z = Math.sin(data.angulo) * data.distancia;
-        planeta.rotation.y += 0.01 * this.timeScale;
+        planeta.rotation.y += (data.rotacionPropia || 0.01) * this.timeScale;
 
         if (data.anillos && data.anillos.length > 0) {
             data.anillos.forEach(anillo => {

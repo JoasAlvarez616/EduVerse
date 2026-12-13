@@ -126,7 +126,7 @@ export class Engine {
     // ─── Click ───
     _handlePointerDown(event) {
         if (!this.moduloActual) return;
-
+        if (event.target !== this.sceneManager.renderer.domElement) return;
         this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
         this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
@@ -184,7 +184,5 @@ export class Engine {
     _bindEvents() {
         window.addEventListener('pointerdown', (e) => this._handlePointerDown(e));
         window.addEventListener('pointermove', (e) => this._handlePointerMove(e));
-        // Click como fallback para compatibilidad
-        window.addEventListener('click', (e) => this._handlePointerDown(e));
     }
 }

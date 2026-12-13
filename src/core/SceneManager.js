@@ -46,28 +46,23 @@ export class SceneManager {
         this.controls.maxDistance = 150;
         this.controls.minDistance = 5;
         this.controls.target.set(0, 0, 0);
-
-        window.addEventListener('resize', () => this._handleResize());
-
+        this._onResize = () => this._handleResize();
+        window.addEventListener('resize', this._onResize);
         console.log('⚙️ SceneManager inicializado');
     }
-
     _handleResize() {
         const width = window.innerWidth;
         const height = window.innerHeight;
-
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
-
         this.renderer.setSize(width, height);
     }
-
     render() {
         this.controls.update();
         this.renderer.render(this.scene, this.camera);
     }
-
     dispose() {
+        window.removeEventListener('resize', this._onResize);
         this.renderer.dispose();
         if (this.container.contains(this.renderer.domElement)) {
             this.container.removeChild(this.renderer.domElement);
